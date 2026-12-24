@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Inventory</title>
+</head>
+<body>
+    <h2>Product Inventory Management</h2>
+    select category:
+    <select id="category" onchange="display()">
+        <option value="All">All</option>
+        <option value="Electronics">Electronics</option>
+        <option value="Grocery">Grocery</option>
+    </select>
+
+    <h3>Product-Records</h3>
+    <div id="records"></div>
+
+    <h3>In-Stock product</h3>
+    <p id="names"></p>
+
+    <h3>Total value of In-stock items</h3>
+    <p id="total"></p>
+
+    <script>
+        // Array of objects
+        const products = [
+            {name:"Laptop", id:"P101", category:"Electronics", price:50000, status:"In-stock"},
+            {name:"Headphones", id:"P102", category:"Electronics", price:2000, status:"In-stock"},
+            {name:"smart-phone", id:"P103", category:"Electronics", price:30000, status:"out of stock"},
+            {name:"Rice-bag", id:"P104", category:"Grocery", price:1200, status:"In-stock"},
+            {name:"oil", id:"P105", category:"Grocery", price:500, status:"out of stock"},
+        ];
+
+        function display(){
+            let category = document.getElementById("category").value;
+
+            // filter()
+            let result = products.filter(p =>
+                category == "All" || p.category == category
+            );
+
+            // display records
+            let output = "";
+            result.forEach(p => {
+                output += p.name + "-" +
+                          p.id + "-" +
+                          p.category + "-" +
+                          p.price + "-" +
+                          p.status + "<br>";
+            });
+            document.getElementById("records").innerHTML = output;
+
+            // map()
+            let instock = result.filter(p => p.status == "In-stock");
+            let names = instock.map(p => p.name);
+            document.getElementById("names").innerHTML = names.join(",");
+
+            // reduce()
+            let total = instock.reduce((sum, p) =>
+                sum + p.price, 0
+            );
+            document.getElementById("total").innerHTML = total;
+        }
+
+        display();
+    </script>
+</body>
+</html>
